@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fa">
+  <title>Carrefour — ESP32-S3</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="brand-light" aria-hidden="true">●</span> Carrefour <small>ESP32-S3</small></div>
+    <span class="connection" id="connection" role="status">Connexion…</span>
+  </header>
+
+  <main class="main">
+    <div class="status-line" aria-live="polite">
+      <div class="current"><span>Phase</span><strong id="phase">En attente</strong></div>
+      <div class="figures"><div><span>Temps restant</span><strong id="remaining">—</strong></div><div><span>En attente</span><strong id="queue">0</strong></div></div>
+    </div>
+
+    <section class="map" aria-label="État des feux du carrefour">
+      <svg id="crossroad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 490" role="img" aria-label="Carrefour avec feux voitures, flèches et passages piétons">
+        <rect width="660" height="490" fill="#edf0ed"/>
+        <rect x="237" y="0" width="186" height="490" fill="#545d64"/>
+        <rect x="0" y="153" width="660" height="184" fill="#545d64"/>
+        <path d="M330 0V113 M330 378V490 M0 245H197 M465 245H660" stroke="#e1e4e5" stroke-width="2" stroke-dasharray="13 11" opacity=".85"/>
+        <path d="M237 0V153 M423 0V153 M237 337V490 M423 337V490 M0 153H237 M423 153H660 M0 337H237 M423 337H660" stroke="#aeb6ba" stroke-width="1.5" opacity=".6"/>
+        <!-- Passages piétons -->
+        <g fill="#e8ecef" opacity=".88">
+          <path d="M251 116h19v22h-19z M281 116h19v22h-19z M311 116h19v22h-19z M341 116h19v22h-19z M371 116h19v22h-19z M401 116h11v22h-11z"/>
+          <path d="M251 351h19v22h-19z M281 351h19v22h-19z M311 351h19v22h-19z M341 351h19v22h-19z M371 351h19v22h-19z M401 351h11v22h-11z"/>
+          <path d="M202 167h21v19h-21z M202 195h21v19h-21z M202 223h21v19h-21z M202 251h21v19h-21z M202 279h21v19h-21z M202 307h21v18h-21z"/>
+          <path d="M437 167h21v19h-21z M437 195h21v19h-21z M437 223h21v19h-21z M437 251h21v19h-21z M437 279h21v19h-21z M437 307h21v18h-21z"/>
+        </g>
+        <!-- Indications direction -->
+        <g class="direction"><text x="330" y="27" text-anchor="middle">NORD</text><text x="330" y="478" text-anchor="middle">SUD</text><text x="25" y="250">OUEST</text><text x="583" y="250">EST</text></g>
+        <!-- Feux voitures -->
+        <g class="traffic" transform="translate(61 93)"><rect width="119" height="42" rx="9"/><circle data-lamp="w-red" class="lamp red on" cx="22" cy="21" r="10"/><circle data-lamp="w-yellow" class="lamp yellow" cx="52" cy="21" r="10"/><circle data-lamp="w-green" class="lamp green" cx="82" cy="21" r="10"/><text x="60" y="57">OUEST</text><text class="arrow" data-arrow="west" x="109" y="29">↰</text></g>
+        <g class="traffic" transform="translate(480 355)"><rect width="119" height="42" rx="9"/><circle data-lamp="e-red" class="lamp red on" cx="22" cy="21" r="10"/><circle data-lamp="e-yellow" class="lamp yellow" cx="52" cy="21" r="10"/><circle data-lamp="e-green" class="lamp green" cx="82" cy="21" r="10"/><text x="60" y="57">EST</text><text class="arrow" data-arrow="east" x="109" y="29">↰</text></g>
+        <g class="traffic" transform="translate(480 93)"><rect width="99" height="42" rx="9"/><circle data-lamp="n-red" class="lamp red on" cx="19" cy="21" r="10"/><circle data-lamp="n-yellow" class="lamp yellow" cx="49" cy="21" r="10"/><circle data-lamp="n-green" class="lamp green" cx="79" cy="21" r="10"/><text x="49" y="57">NORD</text></g>
+        <g class="traffic" transform="translate(81 355)"><rect width="99" height="42" rx="9"/><circle data-lamp="s-red" class="lamp red on" cx="19" cy="21" r="10"/><circle data-lamp="s-yellow" class="lamp yellow" cx="49" cy="21" r="10"/><circle data-lamp="s-green" class="lamp green" cx="79" cy="21" r="10"/><text x="49" y="57">SUD</text></g>
+        <!-- Voyants piétons, vert si traverse autorisée, rouge sinon -->
+        <g class="pedestrian" transform="translate(270 61)"><rect width="120" height="33" rx="7"/><circle data-ped="north" class="ped-light" cx="17" cy="16.5" r="8"/><text x="31" y="21">Piéton nord</text></g>
+        <g class="pedestrian" transform="translate(270 397)"><rect width="120" height="33" rx="7"/><circle data-ped="south" class="ped-light" cx="17" cy="16.5" r="8"/><text x="31" y="21">Piéton sud</text></g>
+        <g class="pedestrian" transform="translate(72 270)"><rect width="120" height="33" rx="7"/><circle data-ped="west" class="ped-light" cx="17" cy="16.5" r="8"/><text x="31" y="21">Piéton ouest</text></g>
+        <g class="pedestrian" transform="translate(468 270)"><rect width="120" height="33" rx="7"/><circle data-ped="east" class="ped-light" cx="17" cy="16.5" r="8"/><text x="31" y="21">Piéton est</text></g>
+        <text x="330" y="240" class="center-label" text-anchor="middle">CARREFOUR</text>
+        <text x="330" y="258" class="center-sub" text-anchor="middle">01</text>
+      </svg>
+    </section>
+
+    <section class="controls" aria-label="Envoyer une demande">
+      <div class="control-group"><span class="group-label">Véhicules</span><div class="buttons"><button class="request" data-request="0">PB0 · Ouest ↰</button><button class="request" data-request="1">PB1 · Nord</button><button class="request" data-request="2">PB2 · Est ↰</button><button class="request" data-request="3">PB3 · Sud</button></div></div>
+      <div class="control-group"><span class="group-label">Piétons</span><div class="buttons"><button class="request" data-request="4">PB4 · Ouest</button><button class="request" data-request="5">PB5 · Nord</button><button class="request" data-request="6">PB6 · Est</button><button class="request" data-request="7">PB7 · Sud</button></div></div>
+    </section>
+    <p id="message" class="message" aria-live="polite">Les demandes sont traitées dans la file FreeRTOS.</p>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
