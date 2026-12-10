@@ -1,3 +1,7 @@
+<img width="547" height="474" alt="Capture d’écran 2026-12-10 123325" src="https://github.com/user-attachments/assets/ef9c96d0-d12d-408b-92cf-c280c53fef60" />
+<img width="439" height="253" alt="Capture d’écran 2026-12-10 123436" src="https://github.com/user-attachments/assets/edef15a8-b043-4592-aa1c-fe72ebe41911" />
+<img width="385" height="326" alt="Capture d’écran 2026-12-10 123457" src="https://github.com/user-attachments/assets/aae09288-d398-41dc-94fe-47ad4b30ee5b" />
+<img width="439" height="289" alt="Capture d’écran 2026-12-10 123511" src="https://github.com/user-attachments/assets/19f39d39-5d15-4e2c-a2cd-0c5442f5070c" />
 # Projet ATR - Version simple pour le cours FreeRTOS
 
 Carte : **ESP32-S3-DEV-KIT-N8R8** - Visual Studio Code / PlatformIO.
